@@ -6,6 +6,7 @@ import argparse
 
 import dash
 import dash_bootstrap_components as dbc
+import flask
 from dash import Dash, Input, Output, State, dcc, html
 from dash_bootstrap_templates import load_figure_template
 
@@ -18,6 +19,15 @@ app = Dash(
     title="MatPES",
     # Gzip callback responses and assets. Callback payloads shrink ~10x, which matters for distant users.
     compress=True,
+)
+
+BENCHMARKS_URL = "https://bench.matcalc.ai"
+
+# Internal pages in registry order, with the external MatCalc benchmarks site after the Explorer.
+NAV_ITEMS = [(page["name"], page["path"]) for page in dash.page_registry.values()]
+NAV_ITEMS.insert(
+    next((i + 1 for i, (_, path) in enumerate(NAV_ITEMS) if path == "/explorer"), len(NAV_ITEMS)),
+    ("Benchmarks", BENCHMARKS_URL),
 )
 
 
@@ -41,14 +51,14 @@ navbar = dbc.Navbar(
                         [
                             dbc.Col(
                                 dbc.NavLink(
-                                    page["name"],
-                                    href=page["path"],
+                                    name,
+                                    href=href,
                                     class_name="ms-4 nav-link-item",
                                     active="exact",
+                                    external_link=href.startswith("http"),
                                 )
                             )
-                            for page in dash.page_registry.values()
-                            # for name in ("Explorer", "Dataset", "Benchmarks", "About", "References")
+                            for name, href in NAV_ITEMS
                         ],
                         align="center",
                         class_name="g-0",
@@ -107,6 +117,12 @@ app.layout = html.Div([dcc.Location(id="url"), navbar, content, footer])
 
 
 server = app.server
+
+
+@server.route("/benchmarks")
+def benchmarks_redirect():
+    """Redirect the retired benchmarks page to the MatCalc benchmarks site."""
+    return flask.redirect(BENCHMARKS_URL, code=301)
 
 
 @app.callback(

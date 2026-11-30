@@ -28,7 +28,7 @@ MatPES 2025.3 is the latest public release. The initial 2025.1 release comprised
 simulations; 2025.2 added Bader and DDEC6 atomic charges and removed duplicated structures; 2025.3 removes 8,520 PBE
 and 7,514 r2SCAN duplicate records of rare earth compounds that are in the wrong low-spin state. The dataset remains much
 smaller than other PES datasets in the literature and yet achieves comparable or, in some cases,
-[improved performance and reliability](http://matpes.ai/benchmarks) on trained FPs.
+[improved performance and reliability](https://bench.matcalc.ai) on trained FPs.
 
 MatPES is part of the MatML ecosystem, which also includes [MatGL] (Materials Graph Library), [maml] (MAterials
 Machine Learning), and [MatCalc] (Materials Calculator).

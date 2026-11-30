@@ -50,7 +50,7 @@ calculations) with Bader and DDEC6 charges (2025.2) and removal of duplicate rec
 in the wrong low-spin state (2025.3). This dataset is much smaller
 than other PES datasets in the literature and yet achieves essentially comparable or, in some cases, improved
 performance and reliability. The [MatPES.ai] website provides a comprehensive analysis of the
-[statistics](http://matpes.ai/explorer) and [performance benchmarks](http://matpes.ai/benchmarks) of the MatPES
+[statistics](http://matpes.ai/explorer) and [performance benchmarks](https://bench.matcalc.ai) of the MatPES
 dataset.
 
 ![matpes_workflow](assets/MatPES_workflow.png)
