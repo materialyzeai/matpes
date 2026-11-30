@@ -8,7 +8,7 @@ import dash
 import dash_bootstrap_components as dbc
 from dash import dcc, html
 
-from matpes import MATPES_HF
+from matpes import MATPES_HF, MATPES_SRC
 
 dash.register_page(__name__, path="/", order=1)
 
@@ -18,6 +18,32 @@ with open(readme, encoding="utf-8") as f:
     MARKDOWN_CONTENT = f.read()
 
 MARKDOWN_CONTENT = "\n".join(MARKDOWN_CONTENT.split("\n")[2:])
+
+
+def _download_menu(label: str, folder: str, color: str) -> dbc.DropdownMenu:
+    """Dropdown of direct download links to the latest release's files for one functional."""
+    items = [
+        dbc.DropdownMenuItem(split, href=f"{MATPES_SRC}/{folder}/{split}.parquet?download=true", external_link=True)
+        for split in ("train", "validation", "test")
+    ]
+    items += [
+        dbc.DropdownMenuItem(divider=True),
+        dbc.DropdownMenuItem(
+            "atomic energies", href=f"{MATPES_SRC}/atoms/{folder}.parquet?download=true", external_link=True
+        ),
+        dbc.DropdownMenuItem(
+            "browse on Hugging Face", href=f"{MATPES_HF}/tree/main/{folder}", external_link=True, target="_blank"
+        ),
+    ]
+    return dbc.DropdownMenu(
+        items,
+        label=label,
+        color=color,
+        size="lg",
+        class_name="me-1 download-button",
+        id=f"{folder}-download-button",
+    )
+
 
 jumbotron = html.Div(
     dbc.Container(
@@ -31,35 +57,10 @@ jumbotron = html.Div(
             dbc.Row(
                 html.Div(
                     [
-                        dbc.Button(
-                            "PBE",
-                            href=f"{MATPES_HF}/tree/main/pbe",
-                            class_name="me-1 download-button",
-                            color="info",
-                            external_link=True,
-                            size="lg",
-                            id="pbe-download-button",
-                        ),
-                        dbc.Tooltip(
-                            "PBE dataset files on Hugging Face",
-                            target="pbe-download-button",
-                            placement="bottom",
-                        ),
-                        dbc.Button(
-                            "r2SCAN",
-                            href=f"{MATPES_HF}/tree/main/r2scan",
-                            class_name="me-1 download-button",
-                            color="success",
-                            external_link=True,
-                            size="lg",
-                            id="r2scan-download-button",
-                        ),
-                        dbc.Tooltip(
-                            "r2SCAN dataset files on Hugging Face",
-                            target="r2scan-download-button",
-                            placement="bottom",
-                        ),
-                    ]
+                        _download_menu("PBE", "pbe", "info"),
+                        _download_menu("r2SCAN", "r2scan", "success"),
+                    ],
+                    className="d-flex",
                 ),
             ),
         ],
